@@ -1,0 +1,239 @@
+######################################################
+##  Kafka (KRaft) setup template using Docker
+##  Created as a reference configuration.
+##  You may customize it as needed or use it as-is.
+######################################################
+services:
+  # ========== TEST CLUSTER ==========
+  test-broker-1:
+    image: apache/kafka
+    restart: unless-stopped
+    container_name: test-broker-1
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_CLUSTER_ID: QWBAxqGDSQaQCv86rZ0ImA
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://0.0.0.0:19092,EXTERNAL://0.0.0.0:9092,CONTROLLER://0.0.0.0:9091
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://test-broker-1:19092,EXTERNAL://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@test-broker-1:9091,2@test-broker-2:9091,3@test-broker-3:9091
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+      KAFKA_MIN_INSYNC_REPLICAS: 2
+      KAFKA_CFG_LOG_RETENTION_HOURS: 168
+      KAFKA_HEAP_OPTS: "-Xms512M -Xmx1G"
+    volumes:
+      - test-cluster-broker-1-data:/var/lib/kafka/data
+      - test-cluster-broker-1-tmp:/tmp
+      - test-cluster-broker-1-secrets:/etc/kafka/secrets
+
+  test-broker-2:
+    image: apache/kafka
+    restart: unless-stopped
+    container_name: test-broker-2
+    ports:
+      - "9093:9092"
+    environment:
+      KAFKA_NODE_ID: 2
+      KAFKA_CLUSTER_ID: QWBAxqGDSQaQCv86rZ0ImA
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://0.0.0.0:19092,EXTERNAL://0.0.0.0:9092,CONTROLLER://0.0.0.0:9091
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://test-broker-2:19092,EXTERNAL://localhost:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@test-broker-1:9091,2@test-broker-2:9091,3@test-broker-3:9091
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+      KAFKA_MIN_INSYNC_REPLICAS: 2
+      KAFKA_CFG_LOG_RETENTION_HOURS: 168
+      KAFKA_HEAP_OPTS: "-Xms512M -Xmx1G"
+    volumes:
+      - test-cluster-broker-2-data:/var/lib/kafka/data
+      - test-cluster-broker-2-tmp:/tmp
+      - test-cluster-broker-2-secrets:/etc/kafka/secrets
+
+  test-broker-3:
+    image: apache/kafka
+    restart: unless-stopped
+    container_name: test-broker-3
+    ports:
+      - "9094:9092"
+    environment:
+      KAFKA_NODE_ID: 3
+      KAFKA_CLUSTER_ID: QWBAxqGDSQaQCv86rZ0ImA
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://0.0.0.0:19092,EXTERNAL://0.0.0.0:9092,CONTROLLER://0.0.0.0:9091
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://test-broker-3:19092,EXTERNAL://localhost:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@test-broker-1:9091,2@test-broker-2:9091,3@test-broker-3:9091
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+      KAFKA_MIN_INSYNC_REPLICAS: 2
+      KAFKA_CFG_LOG_RETENTION_HOURS: 168
+      KAFKA_HEAP_OPTS: "-Xms512M -Xmx1G"
+    volumes:
+      - test-cluster-broker-3-data:/var/lib/kafka/data
+      - test-cluster-broker-3-tmp:/tmp
+      - test-cluster-broker-3-secrets:/etc/kafka/secrets
+
+  # ========== DEV CLUSTER ==========
+  # dev-broker-1:
+  #   image: apache/kafka
+  #   restart: unless-stopped
+  #   container_name: dev-broker-1
+  #   ports:
+  #     - "9095:9092"
+  #   environment:
+  #     KAFKA_NODE_ID: 1
+  #     KAFKA_CLUSTER_ID: Xkzlm3OlRuy-3JiOUtVHXQ
+  #     KAFKA_PROCESS_ROLES: broker,controller
+  #     KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,PLAINTEXT_INTERNAL://0.0.0.0:19093,CONTROLLER://0.0.0.0:9091
+  #     KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9095,PLAINTEXT_INTERNAL://dev-broker-1:19093,CONTROLLER://dev-broker-1:9091
+  #     KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+  #     KAFKA_CONTROLLER_QUORUM_VOTERS: 1@dev-broker-1:9091,2@dev-broker-2:9091,3@dev-broker-3:9091
+  #     KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+  #     KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+  #     KAFKA_MIN_INSYNC_REPLICAS: 2
+  #     KAFKA_CFG_LOG_RETENTION_HOURS: 168
+  #     KAFKA_HEAP_OPTS: "-Xms512M -Xmx1G"
+  #   volumes:
+  #     - dev-broker-1-data:/var/lib/kafka/data
+
+  # dev-broker-2:
+  #   image: apache/kafka
+  #   restart: unless-stopped
+  #   container_name: dev-broker-2
+  #   ports:
+  #     - "9096:9092"
+  #   environment:
+  #     KAFKA_NODE_ID: 2
+  #     KAFKA_CLUSTER_ID: Xkzlm3OlRuy-3JiOUtVHXQ
+  #     KAFKA_PROCESS_ROLES: broker,controller
+  #     KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,PLAINTEXT_INTERNAL://0.0.0.0:19093,CONTROLLER://0.0.0.0:9091
+  #     KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9096,PLAINTEXT_INTERNAL://dev-broker-2:19093,CONTROLLER://dev-broker-2:9091
+  #     KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+  #     KAFKA_CONTROLLER_QUORUM_VOTERS: 1@dev-broker-1:9091,2@dev-broker-2:9091,3@dev-broker-3:9091
+  #     KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+  #     KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+  #     KAFKA_MIN_INSYNC_REPLICAS: 2
+  #     KAFKA_CFG_LOG_RETENTION_HOURS: 168
+  #     KAFKA_HEAP_OPTS: "-Xms512M -Xmx1G"
+  #   volumes:
+  #     - dev-broker-2-data:/var/lib/kafka/data
+
+  # dev-broker-3:
+  #   image: apache/kafka
+  #   restart: unless-stopped
+  #   container_name: dev-broker-3
+  #   ports:
+  #     - "9097:9092"
+  #   environment:
+  #     KAFKA_NODE_ID: 3
+  #     KAFKA_CLUSTER_ID: Xkzlm3OlRuy-3JiOUtVHXQ
+  #     KAFKA_PROCESS_ROLES: broker,controller
+  #     KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,PLAINTEXT_INTERNAL://0.0.0.0:19093,CONTROLLER://0.0.0.0:9091
+  #     KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9097,PLAINTEXT_INTERNAL://dev-broker-3:19093,CONTROLLER://dev-broker-3:9091
+  #     KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+  #     KAFKA_CONTROLLER_QUORUM_VOTERS: 1@dev-broker-1:9091,2@dev-broker-2:9091,3@dev-broker-3:9091
+  #     KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+  #     KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+  #     KAFKA_MIN_INSYNC_REPLICAS: 2
+  #     KAFKA_CFG_LOG_RETENTION_HOURS: 168
+  #     KAFKA_HEAP_OPTS: "-Xms512M -Xmx1G"
+  #   volumes:
+  #     - dev-broker-3-data:/var/lib/kafka/data
+
+  # # ========== PROD CLUSTER ==========
+  # prod-broker-1:
+  #   image: apache/kafka
+  #   restart: unless-stopped
+  #   container_name: prod-broker-1
+  #   ports:
+  #     - "9098:9092"
+  #   environment:
+  #     KAFKA_NODE_ID: 1
+  #     KAFKA_CLUSTER_ID: pJ3FrtY0QI2myOaFw2im2A
+  #     KAFKA_PROCESS_ROLES: broker,controller
+  #     KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,PLAINTEXT_INTERNAL://0.0.0.0:19094,CONTROLLER://0.0.0.0:9091
+  #     KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9098,PLAINTEXT_INTERNAL://prod-broker-1:19094,CONTROLLER://prod-broker-1:9091
+  #     KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+  #     KAFKA_CONTROLLER_QUORUM_VOTERS: 1@prod-broker-1:9091,2@prod-broker-2:9091,3@prod-broker-3:9091
+  #     KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+  #     KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+  #     KAFKA_MIN_INSYNC_REPLICAS: 2
+  #     KAFKA_CFG_LOG_RETENTION_HOURS: 168
+  #     KAFKA_HEAP_OPTS: "-Xms512M -Xmx1G"
+  #   volumes:
+  #     - prod-broker-1-data:/var/lib/kafka/data
+
+  # prod-broker-2:
+  #   image: apache/kafka
+  #   restart: unless-stopped
+  #   container_name: prod-broker-2
+  #   ports:
+  #     - "9099:9092"
+  #   environment:
+  #     KAFKA_NODE_ID: 2
+  #     KAFKA_CLUSTER_ID: pJ3FrtY0QI2myOaFw2im2A
+  #     KAFKA_PROCESS_ROLES: broker,controller
+  #     KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,PLAINTEXT_INTERNAL://0.0.0.0:19094,CONTROLLER://0.0.0.0:9091
+  #     KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9099,PLAINTEXT_INTERNAL://prod-broker-2:19094,CONTROLLER://prod-broker-2:9091
+  #     KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+  #     KAFKA_CONTROLLER_QUORUM_VOTERS: 1@prod-broker-1:9091,2@prod-broker-2:9091,3@prod-broker-3:9091
+  #     KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+  #     KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+  #     KAFKA_MIN_INSYNC_REPLICAS: 2
+  #     KAFKA_CFG_LOG_RETENTION_HOURS: 168
+  #     KAFKA_HEAP_OPTS: "-Xms512M -Xmx1G"
+  #   volumes:
+  #     - prod-broker-2-data:/var/lib/kafka/data
+
+  # prod-broker-3:
+  #   image: apache/kafka
+  #   restart: unless-stopped
+  #   container_name: prod-broker-3
+  #   ports:
+  #     - "9100:9092"
+  #   environment:
+  #     KAFKA_NODE_ID: 3
+  #     KAFKA_CLUSTER_ID: pJ3FrtY0QI2myOaFw2im2A
+  #     KAFKA_PROCESS_ROLES: broker,controller
+  #     KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,PLAINTEXT_INTERNAL://0.0.0.0:19094,CONTROLLER://0.0.0.0:9091
+  #     KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9100,PLAINTEXT_INTERNAL://prod-broker-3:19094,CONTROLLER://prod-broker-3:9091
+  #     KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+  #     KAFKA_CONTROLLER_QUORUM_VOTERS: 1@prod-broker-1:9091,2@prod-broker-2:9091,3@prod-broker-3:9091
+  #     KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+  #     KAFKA_DEFAULT_REPLICATION_FACTOR: 3
+  #     KAFKA_MIN_INSYNC_REPLICAS: 2
+  #     KAFKA_CFG_LOG_RETENTION_HOURS: 168
+  #     KAFKA_HEAP_OPTS: "-Xms512M -Xmx1G"
+  #   volumes:
+  #     - prod-broker-3-data:/var/lib/kafka/data
+
+# ========== Docker Managed Volumes ==========
+volumes:
+  test-cluster-broker-1-data:
+  test-cluster-broker-1-tmp:
+  test-cluster-broker-1-secrets:
+
+  test-cluster-broker-2-data:
+  test-cluster-broker-2-tmp:
+  test-cluster-broker-2-secrets:
+
+  test-cluster-broker-3-data:
+  test-cluster-broker-3-tmp:
+  test-cluster-broker-3-secrets:
+
+  # dev-broker-1-data:
+  # dev-broker-2-data:
+  # dev-broker-3-data:
+  # prod-broker-1-data:
+  # prod-broker-2-data:
+  # prod-broker-3-data:

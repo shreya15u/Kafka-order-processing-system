@@ -1,0 +1,23 @@
+######################################################
+##  PostgreSQL setup template using Docker
+##  Created as a reference configuration.
+##  You may customize it as needed or use it as-is.
+######################################################
+name: kafka-order-system
+services:
+  postgres:
+    image: postgres:15
+    container_name: order-service-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: order_service_db
+      POSTGRES_USER: order_admin
+      POSTGRES_PASSWORD: order_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+    name: order_service_pgdata

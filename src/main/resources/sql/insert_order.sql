@@ -1,0 +1,1 @@
+INSERT INTO orders (id, user_name, amount, status) VALUES (?, ?, ?, ?);
